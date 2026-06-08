@@ -47,7 +47,6 @@ const translations = {
     bookingCopy: "შეავსე მოკლე ფორმა, აირჩიე სასურველი კოტეჯი და WhatsApp-ში გამზადებული შეტყობინება გაიხსნება. ჯავშნის მიღება უკვე დაწყებულია.",
     bookingPointOne: "სულ გვაქვს 7 კოტეჯი",
     bookingPointRooms: "თითოეულ კოტეჯში არის 2 ოთახი",
-    bookingPointCapacity: "4 ოთახი გათვლილია 3 ადამიანზე, 3 ოთახი - 2 ადამიანზე",
     bookingPointTwo: "მდებარეობა - ანაკლია, საუკეთესო ლოკაცია",
     bookingPointThree: "ხელმისაწვდომია 16 ივნისიდან",
     bookingPointFour: "იდეალურია მეგობრებთან ერთად დასვენებისთვის",
@@ -65,9 +64,6 @@ const translations = {
     cottage: "კოტეჯი",
     upToTwoGuests: "2 ადამიანზე",
     upToThreeGuests: "3 ადამიანზე",
-    capacityHintDefault: "4 ოთახი გათვლილია 3 ადამიანზე, 3 ოთახი - 2 ადამიანზე.",
-    capacityHintTwo: "არჩეული კოტეჯი გათვლილია 2 ადამიანზე.",
-    capacityHintThree: "არჩეული კოტეჯი გათვლილია 3 ადამიანზე.",
     notSpecified: "არ არის მითითებული",
     guestFallback: "სტუმარი",
     noteFallback: "დამატებითი სურვილი არ არის მითითებული",
@@ -118,7 +114,6 @@ const translations = {
     bookingCopy: "Fill out the short form, choose the cottage you want, and a ready WhatsApp message will open. Bookings are already open.",
     bookingPointOne: "We have 7 cottages in total",
     bookingPointRooms: "Each cottage has 2 rooms",
-    bookingPointCapacity: "4 rooms are for 3 guests; 3 rooms are for 2 guests",
     bookingPointTwo: "Location - Anaklia, a great spot",
     bookingPointThree: "Available from June 16",
     bookingPointFour: "Perfect for a stay with friends",
@@ -136,9 +131,6 @@ const translations = {
     cottage: "Cottage",
     upToTwoGuests: "for 2 guests",
     upToThreeGuests: "for 3 guests",
-    capacityHintDefault: "4 rooms are for 3 guests; 3 rooms are for 2 guests.",
-    capacityHintTwo: "The selected cottage is for 2 guests.",
-    capacityHintThree: "The selected cottage is for 3 guests.",
     notSpecified: "Not specified",
     guestFallback: "Guest",
     noteFallback: "No additional request specified",
@@ -189,7 +181,6 @@ const translations = {
     bookingCopy: "Заполните короткую форму, выберите желаемый коттедж, и откроется готовое сообщение в WhatsApp. Бронирование уже началось.",
     bookingPointOne: "Всего у нас 7 коттеджей",
     bookingPointRooms: "В каждом коттедже 2 комнаты",
-    bookingPointCapacity: "4 комнаты рассчитаны на 3 гостей, 3 комнаты - на 2 гостей",
     bookingPointTwo: "Локация - Анаклия, отличное место",
     bookingPointThree: "Доступно с 16 июня",
     bookingPointFour: "Идеально для отдыха с друзьями",
@@ -207,9 +198,6 @@ const translations = {
     cottage: "Коттедж",
     upToTwoGuests: "на 2 гостей",
     upToThreeGuests: "на 3 гостей",
-    capacityHintDefault: "4 комнаты рассчитаны на 3 гостей, 3 комнаты - на 2 гостей.",
-    capacityHintTwo: "Выбранный коттедж рассчитан на 2 гостей.",
-    capacityHintThree: "Выбранный коттедж рассчитан на 3 гостей.",
     notSpecified: "Не указано",
     guestFallback: "Гость",
     noteFallback: "Дополнительное пожелание не указано",
@@ -252,8 +240,7 @@ function applyLanguage(language) {
       return;
     }
 
-    const capacity = Number(value) <= 4 ? getText("upToThreeGuests") : getText("upToTwoGuests");
-    option.textContent = `${getText("cottage")} ${value} - ${capacity}`;
+    option.textContent = `${getText("cottage")} ${value}`;
   });
 
   languageButtons.forEach((button) => {
@@ -269,7 +256,6 @@ function applyLanguage(language) {
 function updateGuestLimit() {
   const cottageSelect = document.querySelector("#cottageChoice");
   const guestCount = document.querySelector("#guestCount");
-  const capacityHint = document.querySelector("#capacityHint");
   const selectedCottage = cottageSelect.value;
   const maxGuests = selectedCottage === "any" || Number(selectedCottage) <= 4 ? 3 : 2;
 
@@ -279,13 +265,6 @@ function updateGuestLimit() {
     guestCount.value = String(maxGuests);
   }
 
-  if (selectedCottage === "any") {
-    capacityHint.textContent = getText("capacityHintDefault");
-  } else if (Number(selectedCottage) <= 4) {
-    capacityHint.textContent = getText("capacityHintThree");
-  } else {
-    capacityHint.textContent = getText("capacityHintTwo");
-  }
 }
 
 function formatDate(value) {
